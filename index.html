@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يلا نبطل</title>
+<meta name="claude:search" content="تطبيق عربي للإقلاع عن التدخين. يحسب وقتك من غير سجاير والفلوس اللي وفرتها، ويساعدك تعدّي الرغبة بعدّاد وتمرين تنفس. يعرض مراحل تحسن الصحة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef6f7;--ink:#10343c;--card:#fff;--sea:#0f7c86;--on:#fff;--sun:#f2b84b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c2127;--ink:#e3f2f3;--card:#143139;--sea:#5cc6cd;--on:#06262b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c2127;--ink:#e3f2f3;--card:#143139;--sea:#5cc6cd;--on:#06262b}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+section{background:var(--card);border-radius:1rem;padding:1rem;margin:.8rem 0}
+h1,h2{margin:.2rem 0}h2{font-size:1.1rem}
+fieldset{border:0;padding:0;margin:0 0 .6rem}fieldset label{display:block}input[type=checkbox]{width:auto;margin:0}
+input{width:100%;font:inherit;padding:.5rem;margin-bottom:.6rem;border:1px solid var(--sea);border-radius:.5rem;background:transparent;color:inherit}
+button{font:700 1rem Cairo,Tahoma,sans-serif;width:100%;padding:.7rem;border:0;border-radius:.7rem;background:var(--sea);color:var(--on);cursor:pointer;margin-top:.4rem}
+button.alt{background:transparent;color:var(--sea);border:1px solid var(--sea)}
+.big{font-size:2.3rem;font-weight:900;text-align:center;color:var(--sea)}
+.row{display:flex;gap:1rem;text-align:center}.row div{flex:1}.row b{display:block;font-size:1.6rem}
+#orb{width:7rem;height:7rem;border-radius:50%;background:var(--sun);margin:1.5rem auto;transition:transform 4s ease-in-out}
+li{margin-bottom:.5rem;list-style:none}ul{padding:0}
+progress{width:100%;accent-color:var(--sea)}
+[hidden]{display:none!important}
+select{appearance:none;-webkit-appearance:none;padding-left:2.5rem!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M4 13l6-6 6 6' fill='none' stroke='%235cc6cd' stroke-width='3'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:left .7rem center!important}
+select{display:block;width:100%;font:inherit;padding:.5rem;margin-bottom:.6rem;border:1px solid var(--sea);border-radius:.5rem;background:var(--card);color:var(--ink)}
+#app.sum>:not(#sum),#app:not(.sum)>#sum{display:none!important}
+#app.alts>:not(#alts),#app:not(.alts)>#alts{display:none}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><h1 style="font-size:1.4rem"><svg width="44" height="44" viewBox="0 0 1024 1024" aria-hidden="true" style="vertical-align:middle;margin-inline-end:.4rem"><rect width="1024" height="1024" rx="220" fill="#0f7c86"/><g transform="rotate(-20 512 640)"><rect x="170" y="590" width="684" height="110" rx="20" fill="#fff"/><rect x="170" y="590" width="210" height="110" rx="20" fill="#f2b84b"/></g><path d="M745 240C650 250 600 180 610 100C710 90 770 150 745 240Z" fill="#8fd66b"/><path d="M270 400L690 850M690 400L270 850" stroke="#e5484d" stroke-width="90" stroke-linecap="round"/></svg>يلا نبطل السجاير</h1><button class="alt" id="edit" aria-label="بياناتي" style="width:auto;font-size:1.4rem;padding:.2rem .7rem" hidden>☰</button></header>
+<section id="setup">
+<h2>نتعرف الأول</h2>
+<p>ده تطبيق هيخليك تبطّل السجاير بخطة على قدّك. ساعدني علشان أساعدك: جاوب بصراحة 🤝</p>
+<label>اسمك إيه؟<input id="name"></label>
+<label>عندك كام سنة؟<input id="age" type="number" min="10" max="100" inputmode="numeric"></label>
+<label>ليه عايز تبطّل؟<select id="w"><option>صحتي</option><option>أولادي وأهلي</option><option>أوفّر فلوس</option><option>نفسي ولياقتي</option><option>سبب ديني</option></select></label>
+<fieldset><legend>عندك أي حاجة من دول؟</legend><label><input type="checkbox" name="ill" value="القلب"> القلب</label><label><input type="checkbox" name="ill" value="الضغط"> الضغط</label><label><input type="checkbox" name="ill" value="السكر"> السكر</label><label><input type="checkbox" name="ill" value="الصدر أو الربو"> الصدر أو الربو</label><label><input type="checkbox" name="ill" value="حمل أو رضاعة"> حمل أو رضاعة</label><label><input type="checkbox" name="ill" value="اكتئاب أو قلق"> اكتئاب أو قلق</label><input id="illx" placeholder="حاجة تانية؟ اكتبها"></fieldset>
+<label>بتشرب كام سيجارة في اليوم؟<input id="n" type="number" min="1" inputmode="numeric"></label>
+<label>سعر العلبة (20 سيجارة) بالجنيه<input id="p" type="number" min="0" inputmode="decimal"></label>
+<label>لو بطّلت خلاص اختار التاريخ، ولو لسه سيبه زي ما هو<input id="d" type="datetime-local"></label>
+<label style="display:block">نفسك تبطّل في قد إيه؟<select id="want" style="width:100%;font:inherit;padding:.5rem;margin-bottom:.6rem;border-radius:.5rem;background:var(--card);color:var(--ink)"><option value="0">اقترح عليا</option><option value="1">أسبوع</option><option value="2">أسبوعين</option><option value="4">شهر</option></select></label>
+<label style="display:block">إيه اللي بيخليك تشرب كتير؟<select id="cause"><option>ضغط الشغل</option><option>العصبية</option><option>الزهق</option><option>مع القهوة أو الشاي</option><option>بعد الأكل</option><option>الصحاب</option><option>أول ما أصحى</option><option>السهر</option><option>كل دول</option></select></label>
+<label style="display:block">إيه الحاجات اللي بتحب تعملها وبتلهيك؟<select id="hobby"><option>المشي</option><option>الرياضة</option><option>مكالمة حد بتحبه</option><option>لعبة على الموبايل</option><option>القراءة</option><option>المزيكا</option></select></label>
+<label style="display:block">تختار إيه بدل السيجارة؟<select id="sub"><option>ملبس</option><option>لب</option><option>كاجو</option><option>لبان</option><option>خيار أو جزر</option><option>تمر</option><option>كوباية ماية</option></select></label>
+<label style="display:block">بتصحى الساعة كام؟<input id="wake" type="time" value="08:00"></label>
+<label style="display:block">بتنام الساعة كام؟<input id="sleep" type="time" value="00:00"></label>
+<button id="start">ابدأ يلا نعمل خطة مع بعض</button>
+<p id="err" role="alert"></p><button class="alt" id="cancel" hidden>رجوع من غير حفظ</button>
+</section>
+<div id="app" hidden>
+<section id="sum"><h2>خطتك جاهزة</h2><p id="info" style="white-space:pre-line"></p><button id="work">يلا نبدأ الشغل</button></section>
+<section>
+<h2 id="label"></h2><div class="big" id="time"></div>
+<div class="row"><div><b id="money"></b>جنيه وفرتهم</div><div><b id="cigs"></b>سيجارة ما شربتهاش</div></div>
+<p id="why"></p><a id="cal" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700">📅 ضيف ميعاد حريتك للتقويم</a>
+</section>
+<section>
+<button id="crave">كل ما تيجي تشرب سيجارة دوس هنا</button><p id="msg" role="status"></p><div class="big" id="next" style="font-size:1.7rem;margin-top:.5rem"></div>
+<div id="sos" hidden>
+<div id="orb"></div>
+<div class="big" id="left"></div>
+<p id="breath" style="text-align:center"></p>
+<p id="swap"></p>
+<button id="won">عدّت من غير سيجارة</button><button class="alt" id="more">هستنى كمان 3 دقايق</button><button class="alt" id="smoked">هشرب سيجارة</button>
+</div>
+<p id="wins"></p>
+</section>
+<section id="advice"></section>
+<section id="plan" hidden><h2>خطتك بالتدريج</h2><p id="ready"></p><p id="quota"></p></section>
+<section><button id="fun">عايز أضحك وأفك التوتر 😄</button><p id="joke" role="status"></p></section>
+<section><h2>جسمك بيتحسن</h2><ul id="miles"></ul></section>
+<section>
+<p>لو شربت سيجارة، ده مش معناه إنك فشلت. ابدأ العدّ من جديد وكمّل. والدكتور أو الصيدلي ممكن يساعدك ببدائل النيكوتين أو أدوية تزود فرصة نجاحك.</p>
+<button class="alt" id="slip">شربت سيجارة، ابدأ من دلوقتي</button>
+</section>
+<section><h2>🔔 آخر حاجة</h2><p>كل ما تيجي تشرب سيجارة، افتحلي التطبيق الأول 🤝</p><a id="remind" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700">فعّل تنبيه يومي من التقويم</a></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),K='nafas2';
+let s=null,timer=null;
+try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const M=[[1/72,'20 دقيقة: ضربات القلب بتبدأ تهدى'],[.5,'12 ساعة: أول أكسيد الكربون في الدم بيرجع لمعدله'],[14,'من أسبوعين لـ 3 شهور: الدورة الدموية ووظايف الرئة بتتحسن'],[30,'من شهر لـ 9 شهور: الكحة وضيق النفس بيقلّوا'],[365,'سنة: خطر أمراض القلب التاجية يقل للنص تقريباً'],[1825,'من 5 لـ 15 سنة: خطر الجلطة الدماغية يقرب من غير المدخن'],[3650,'10 سنين: خطر الوفاة بسرطان الرئة يقل للنص تقريباً']];
+function draw(){
+ $('setup').hidden=!!s;$('app').hidden=!s;$('edit').hidden=!s;
+ if(!s)return;
+ const diff=Date.now()-s.d,a=Math.abs(diff),days=diff>0?diff/864e5:0;
+ $('label').textContent=(s.name?s.name+'، ':'')+(diff>=0?'بقالك من غير سجاير':'هتتنفس بحرية بعد 🌱');
+ $('time').textContent=`${Math.floor(a/864e5)} يوم ${Math.floor(a/36e5)%24} س ${Math.floor(a/6e4)%60} د`;
+ $('cigs').textContent=Math.floor(days*s.n);
+ $('money').textContent=Math.floor(days*s.n*s.p/20);
+ $('why').textContent=s.w?'سببك: '+s.w:'';
+ $('wins').textContent=s.wins?`رغبات عدّيتها: ${s.wins}`:'';
+ const html=M.map(([t,x])=>`<li>${days>=t?'✅':'⏳'} ${x}<progress max="1" value="${Math.min(days/t,1)}"></progress></li>`).join('');
+ $('miles').innerHTML=html;
+ $('ready').textContent=`حضّر البديل بتاعك قبل ما تبدأ: ${s.sub||'كوباية ماية'} 👌`;
+ const day=t=>{const x=new Date(t);return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')};
+ const left=Math.min(60,Math.max(1,Math.ceil((s.d-Date.now())/864e5))),now=day(Date.now());
+ $('remind').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('يلا نبطل: افتح التطبيق قبل أي سيجارة')}&dates=${now}T100000/${now}T101500&recur=${encodeURIComponent('RRULE:FREQ=DAILY;COUNT='+left)}`;
+ $('cal').hidden=s.d<Date.now();
+ $('cal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('يوم حريتي من السجاير 🌱')}&dates=${day(s.d)}/${day(s.d+864e5)}`;
+ plan();advice();
+}
+const URGENT=['القلب','الصدر أو الربو','حمل أو رضاعة'];
+const weeks=(n,ill=[],want=0)=>ill.some(x=>URGENT.includes(x))?Math.min(2,want||2):Math.min(4,want||Math.max(2,Math.ceil(n/10)+1));
+const H={'القلب':'القلب: خطتك مختصرة لأسبوعين، والأفضل تبطّل خالص من النهارده مع دكتورك. لو جالك ألم في الصدر كلّم الإسعاف 123.','الضغط':'الضغط: قيس ضغطك بانتظام طول الخطة، وقلّل القهوة والملح.','السكر':'السكر: قيس السكر أكتر من المعتاد، لأن التبطيل ممكن يغيّر مستواه، وخلّي سناكس صحية جنبك.','الصدر أو الربو':'الصدر: خطتك مختصرة لأسبوعين، وخلّي البخاخة معاك. لو ضيق النفس شديد كلّم الإسعاف 123.','حمل أو رضاعة':'الحمل أو الرضاعة: الأفضل تبطّلي خالص من النهارده، ومفيش عدد سجاير آمن. تابعي مع دكتورك.','اكتئاب أو قلق':'الاكتئاب أو القلق: عرّف دكتورك إنك بتبطّل، لأن جرعة بعض الأدوية ممكن تحتاج تتظبط. لو مزاجك ساء جداً كلّمه فوراً.'};
+function advice(){
+ const a=[],ill=s.ill||[];
+ if(s.age<18)a.push('علشان سنك أقل من 18، كلّم حد كبير بتثق فيه ودكتور، وماتاخدش أي دوا للتبطيل من نفسك.');
+ if(s.age>=50)a.push('التبطيل بيفيد في أي سن. اعمل كشف على القلب والصدر.');
+ ill.forEach(x=>H[x]&&a.push(H[x]));
+ if(ill.length)a.push('راجع دكتورك قبل أي دوا أو بديل نيكوتين.');
+ $('advice').hidden=!a.length;
+ $('advice').replaceChildren(...a.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
+}
+function plan(){
+ const on=!!(s&&s.s&&Date.now()<s.d);
+ $('plan').hidden=!on;$('slip').hidden=!!s&&Date.now()<s.d;
+ if(!on){$('next').textContent='';return}
+ const D=weeks(s.n,s.ill,s.want)*7,i=Math.max(0,Math.min(D-1,dayNo())),q=quota(s.n,D,i),gap=Math.floor(awake(s)/q);s.gap=gap;
+ const l=Math.max(0,Math.ceil(((s.last||0)+gap*6e4-Date.now())/1000));
+ $('quota').textContent=`اليوم ${i+1} من ${D}: ${q} سيجارة، واحدة كل ${gap} دقيقة. شربت النهارده: ${today()}.`;
+ const at=new Date((s.last||0)+gap*6e4).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+ $('next').textContent=today()>=q?`خلصت عدد النهارده (${q}). العدّ يبدأ من جديد مع صحيانك بكرة 💪`:l?`⏳ السيجارة الجاية بعد ${Math.floor(l/3600)}:${String(Math.floor(l/60)%60).padStart(2,'0')}:${String(l%60).padStart(2,'0')} (الساعة ${at})`:'الوقت عدّى، حاول تأجّلها كمان شوية';
+}
+const T={'عصبية':'ابعد عن الموقف 5 دقايق وخد 10 أنفاس بطيئة.','ضغط شغل':'قوم اتمشى واشرب كوباية ماية.','زهق':'كلّم حد أو اعمل حاجة بإيدك.','بعد الأكل':'قوم من على السفرة واغسل سنانك.','مع القهوة':'غيّر مكانك أو جرّب مشروب تاني.','صحاب بيدخنوا':'قول لهم إنك بتبطّل، وامسك مشروب في إيدك.'};
+const mins=t=>{const [h,m]=(t||'00:00').split(':');return +h*60+ +m};
+const awake=x=>(mins(x.sleep||'00:00')-mins(x.wake||'08:00')+1440)%1440||1440;
+const key=()=>new Date(Date.now()-mins(s.wake||'08:00')*6e4).toDateString();
+const today=()=>s.day===key()?s.count:0;
+// أول يوم 75% من العدد الحالي، وبينزل بالتساوي لحد سيجارة واحدة آخر يوم
+const quota=(n,D,i)=>{const a=Math.max(1,Math.round(n*.75));return Math.max(1,Math.round(a-(a-1)*i/(D-1)))};
+const dayNo=()=>Math.round((new Date(key())-new Date(new Date(s.s-mins(s.wake||'08:00')*6e4).toDateString()))/864e5);
+$('smoked').onclick=()=>{
+ const early=Date.now()<(s.last||0)+(s.gap||0)*6e4;
+ s.count=today()+1;s.day=key();s.last=Date.now();save();stop();plan();$('crave').scrollIntoView({block:'start'});
+ $('msg').textContent=early?'دي جت بدري عن ميعادها، وعادي. الخطة لسه مكملة، حاول تأجّل الجاية.':'اتسجلت. حاول تطوّل المسافة للجاية.';
+};
+$('more').onclick=()=>$('crave').onclick();
+$('work').onclick=()=>{$('app').classList.remove('sum');scrollTo(0,0)};
+function local(t){const x=new Date(t-new Date(t).getTimezoneOffset()*6e4);return x.toISOString().slice(0,16)}
+$('d').value=local(Date.now());
+$('start').onclick=()=>{
+ const n=+$('n').value,p=+$('p').value,d=new Date($('d').value).getTime();
+ const age=+$('age').value,name=$('name').value.trim(),ill=[...document.querySelectorAll('[name=ill]:checked')].map(x=>x.value);
+ const other=$('illx').value.trim();if(other)ill.push(other);
+ if(!name||!(age>=10)||!(n>0)||!$('p').value||p<0||!d){$('err').textContent='اكتب اسمك وسنك وعدد السجاير وسعر العلبة والتاريخ.';return}
+ const same=editing&&$('d').value===local(old.d),go=same?!!old.s:d>Date.now()-864e5&&d<Date.now()+864e5,st=old.s||Date.now(),t=go?st+weeks(n,ill,Math.round(+val('want'))||0)*6048e5:same?old.d:d;
+ s={wake:$('wake').value||'08:00',sleep:$('sleep').value||'00:00',day:old.day||'',count:old.count||0,cause:val('cause'),hobby:val('hobby'),sub:val('sub'),want:Math.round(+val('want'))||0,name,age,ill,n,p,d:t,w:val('w'),wins:old.wins||0,log:old.log||[],last:old.last||0,s:go?st:0};save();draw();
+ $('info').textContent=`حضّر البديل بتاعك: ${s.sub||'كوباية ماية'}\n\nاسمك: ${name}\nسنك: ${age}\nبتشرب: ${n} سيجارة في اليوم\nأول يوم: ${quota(n,weeks(n,ill,s.want)*7,0)} سيجارة\nتقدر تبطّل في: ${weeks(n,ill,s.want)} أسبوع\nاللي بيخليك تشرب: ${s.cause||'-'}\nالأمراض: ${ill.join('، ')||'مفيش'}`;
+ if(s.s){const D=weeks(n,ill,s.want)*7;
+  let t='\n\nخطتك يوم بيوم:';
+  for(let i=0;i<D;i++){const q=quota(n,D,i);t+=`\nاليوم ${i+1}: ${q} سيجارة، كل ${Math.floor(awake(s)/q)} دقيقة`}
+  $('info').textContent+=t+`\nوبعد اليوم ${D} تبطّل خالص 🌱`;}
+ $('info').textContent+=`\n\nالبدائل بتاعتك:\n• خد ${s.sub||'كوباية ماية'} بدل السيجارة\n• اعمل حاجة بتحبها: ${s.hobby||'المشي'}\n`+Object.entries(T).map(([k,v])=>`• ${k}: ${v}`).join('\n');
+ if(editing){done();return}
+ $('app').classList.add('sum');scrollTo(0,0);
+};
+let old={},editing=false;
+$('edit').onclick=()=>{editing=true;$('start').textContent='حفظ';$('cancel').hidden=false;$('err').textContent='';scrollTo(0,0);old=s;$('n').value=s.n;$('p').value=s.p;$('d').value=local(s.d);$('w').value=s.w;['w','cause','hobby','sub'].forEach(i=>put(i,s[i]));$('name').value=s.name||'';$('illx').value=(s.ill||[]).filter(x=>![...document.querySelectorAll('[name=ill]')].some(c=>c.value===x)).join('، ');$('age').value=s.age||'';document.querySelectorAll('[name=ill]').forEach(c=>c.checked=(s.ill||[]).includes(c.value));$('wake').value=s.wake||'08:00';$('sleep').value=s.sleep||'00:00';put('want',String(s.want||0));s=null;stop();draw()};
+function done(){editing=false;$('start').textContent='ابدأ يلا نعمل خطة مع بعض';$('cancel').hidden=true;$('app').classList.remove('sum');scrollTo(0,0)}
+$('cancel').onclick=()=>{s=old;done();draw()};
+function stop(){clearInterval(timer);$('sos').hidden=true;$('crave').hidden=false}
+$('crave').onclick=()=>{
+ $('msg').textContent='';
+ $('swap').textContent=`خد ${s.sub||'كوباية ماية'} بدل السيجارة${s.hobby?'، واعمل حاجة بتحبها: '+s.hobby:''}.`+((s.ill||[]).includes('السكر')?' اختار حاجة من غير سكر.':'')+((s.ill||[]).includes('الضغط')?' ومن غير ملح.':'');
+ $('swap').style.whiteSpace='pre-line';
+ $('swap').textContent+='\n\nأو جرّب واحدة من دول:\n• اشرب كوباية ماية بالراحة\n• اتمشى 5 دقايق\n• اغسل سنانك\n• كلّم حد بتحبه';
+ $('sos').hidden=false;$('crave').hidden=true;
+ const end=Date.now()+18e4;
+ const tick=()=>{const l=Math.max(0,Math.round((end-Date.now())/1000)),inh=Math.floor((180-l)/4)%2==0;
+  $('left').textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;
+  $('breath').textContent=l?(inh?'خد نفس بالراحة':'طلّع النفس بالراحة'):'برافو، استنيت 3 دقايق.';
+  $('orb').style.transform=l&&inh?'scale(1.3)':'scale(.8)';
+  if(!l)clearInterval(timer)};
+ clearInterval(timer);tick();timer=setInterval(tick,1000);
+};
+$('won').onclick=()=>{s.wins=(s.wins||0)+1;save();stop();draw()};
+let armed=false;
+$('slip').onclick=e=>{const b=e.target;
+ if(!armed){armed=true;b.textContent='دوس تاني للتأكيد';setTimeout(()=>{armed=false;b.textContent='شربت سيجارة، ابدأ من دلوقتي'},4000);return}
+ armed=false;b.textContent='شربت سيجارة، ابدأ من دلوقتي';s.d=Date.now();save();draw()};
+// كل اختيار: يختار من القايمة أو يكتب بنفسه
+for(const id of ['w','want','cause','hobby','sub']){
+ const el=$(id),i=document.createElement('input');i.id=id+'_o';i.hidden=true;i.placeholder='اكتب هنا';
+ if(id==='want'){i.type='number';i.min=1;i.max=4;i.placeholder='كام أسبوع؟ من 1 لـ 4'}
+ if(id==='can'){i.type='number';i.min=1}
+ el.add(new Option('أكتب بنفسي','__o'));el.after(i);
+ el.addEventListener('change',()=>{i.hidden=el.value!=='__o';if(!i.hidden)i.focus()});
+}
+function val(id){return $(id).value==='__o'?$(id+'_o').value.trim():$(id).value}
+function put(id,v){const el=$(id),known=[...el.options].some(o=>o.value===v);el.value=known?v:'__o';$(id+'_o').value=known?'':v||'';$(id+'_o').hidden=known}
+const J=['السيجارة بعتتلك «وحشتني»؟ رد عليها: الرقم ده غلط 📵','محفظتك بتشكرك، أول مرة من زمان تحس إنها تخينة 💸','رئتك بتقولك: أخيراً حد فتح الشباك 🪟','الملبس عمره ما قالك «معاك ولّاعة؟» 🍬','الرغبة جت؟ قولها خدي رقم واستني دورك 🎫','معلومة: الرغبة الشديدة غالباً بتعدّي في دقايق ⏳'];
+let j=0;$('fun').onclick=()=>$('joke').textContent=J[j++%J.length];
+draw();setInterval(draw,30000);
+setInterval(plan,1000);
+</script>
+</body>
+</html>
